@@ -1,0 +1,609 @@
+:root {
+    --dark-body: #040404;
+    --dark-main: #000000;
+    --dark-second: #79788c;
+    --dark-hover: #1d1d21;
+    --dark-text: #7c7e80;
+
+    --light-body: #C6D6E5;
+    --light-main: #87b1d66e;
+    --light-second: #0b66b1;
+    --light-hover: #a5c2ef;
+    --light-text: #0b66b1;
+
+    --darkgray: rgb(30, 29, 29);
+    --gray: #656262;
+
+    --font-family: cursive;
+}
+
+.dark {
+    --bg-body: var(--dark-body);
+    --bg-main: var(--dark-main);
+    --bg-second: var(--dark-second);
+    --color-hover: var(--dark-hover);
+    --color-txt: var(--dark-text);
+    
+}
+
+.light {
+    --bg-body: var(--light-body);
+    --bg-main: var(--light-main);
+    --bg-second: var(--light-second);
+    --color-hover: var(--light-hover);
+    --color-txt: var(--light-text);
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100vh;
+    display: grid;
+    place-items: center;
+    font-family: Georgia, serif;
+    background-color: var(--bg-body);
+}
+h {
+    position: fixed;
+    top: 5%;
+    right: 18%;
+    font-size: 40px;
+    font-weight: bolder;
+}
+.light h {
+    color: #0b66b1;
+}
+.dark h {
+    color: rgb(198, 17, 17);
+}
+.calendar {
+    height: max-content;
+    width: max-content;
+    background-color: var(--bg-main);
+    border-radius: 30px;
+    padding: 20px;
+    position: fixed;
+    overflow: hidden;
+    top: 150px;
+}
+
+.light .calendar {
+    background-image: url(images/blue.png);
+    border: none;
+    opacity: 1;
+    left: 35%;
+   
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 25px;
+    font-weight: 600;
+    color: var(--color-txt);
+    padding: 10px;
+}
+
+.calendar-body {
+    padding: 10px;
+    
+}
+
+.calendar-week-day {
+    height: 50px;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    font-weight: 600;
+}
+
+.calendar-week-day div {
+    display: grid;
+    place-items: center;
+    color: var(--bg-second);
+}
+
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    color: var(--color-txt);
+    
+   
+}
+
+.calendar-days div {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    position: relative;
+    cursor: pointer;
+    animation: to-top 1s forwards;
+   
+}
+.calendar-days div.clickable-day {
+    background-color: var(--color-hover);
+    border-radius: 50%;
+}
+
+.calendar-days div span {
+    position: absolute;
+}
+
+.calendar-days div:hover {
+    transition: width 0.2s ease-in-out, height 0.2s ease-in-out;
+    background-color: #5483b9;
+    border-radius: 50%;
+    color: #ebebf1;
+
+}
+.dark .calendar-days div:hover {
+    transition: width 0.2s ease-in-out, height 0.2s ease-in-out;
+    background-color: #2d2b2c;
+    border-radius: 50%;
+    color: #020203;
+
+}
+
+.calendar-days div span:nth-child(1),
+.calendar-days div span:nth-child(3) {
+    width: 2px;
+    height: 0;
+    
+    
+}
+
+
+.calendar-days div span:nth-child(2),
+.calendar-days div span:nth-child(4) {
+    width: 0;
+    height: 2px;
+   
+}
+
+
+
+.calendar-days div span:nth-child(2) {
+    top: 0;
+    left: 0;
+}
+
+.calendar-days div span:nth-child(4) {
+    bottom: 0;
+    right: 0;
+}
+
+
+.calendar-days div.curr-date,
+.calendar-days div.curr-date:hover{
+    background-color: rgb(117, 166, 245);
+    color: navy;
+    border-radius: 50%;
+}
+
+.dark .calendar-days div.curr-date,
+.calendar-days div.curr-date:hover{
+    background-color: rgb(27, 26, 26);
+    color: var(--gray);
+    
+}
+
+
+.calendar-days div.curr-date span {
+    display: none;
+}
+
+.month-picker {
+    padding: 5px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.month-picker:hover {
+    background-color: var(--color-hover);
+}
+
+.year-picker {
+    display: flex;
+    align-items: center;
+}
+
+.year-change {
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin: 0 10px;
+    cursor: pointer;
+}
+
+.year-change:hover {
+    background-color: var(--color-hover);
+}
+
+.calendar-footer {
+    padding: 10px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.toggle {
+    display: flex;
+}
+
+.toggle span {
+    margin-right: 10px;
+    color: var(--color-txt);
+}
+
+.dark-mode-switch {
+    position: relative;
+    width: 48px;
+    height: 25px;
+    border-radius: 14px;
+    background-color: var(--bg-second);
+    cursor: pointer;
+}
+
+.dark-mode-switch-ident {
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    background-color: var(--bg-main);
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: left 0.2s ease-in-out;
+}
+
+.dark .dark-mode-switch .dark-mode-switch-ident {
+    top: 2px;
+    left: calc(2px + 50%);
+}
+.dark .calendar {
+    
+    box-shadow: -10px -10px 30px 0px #1c1c1c, 10px 10px 30px 0 #1c1c1c ;
+}
+
+.month-list {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background-color: var(--bg-main);
+    padding: 20px;
+    grid-template-columns: repeat(3, auto);
+    gap: 5px;
+    display: grid;
+    transform: scale(1.5);
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.month-list.show {
+    transform: scale(1);
+    visibility: visible;
+    pointer-events: visible;
+    transition: all 0.2s ease-in-out;
+}
+
+.month-list > div {
+    display: grid;
+    place-items: center;
+}
+
+.month-list > div > div {
+    width: 100%;
+    padding: 5px 20px;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    color: var(--color-txt);
+}
+
+.month-list > div > div:hover {
+    background-color: var(--color-hover);
+}
+
+@keyframes to-top {
+    0% {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+#lan {
+    position: fixed;
+    height: 120%;
+}
+.dark #lan {
+    display: none;
+}
+#lan1 {
+    position: fixed;
+    height: 40%;
+    top: -12%;
+}
+.dark #lan1 {
+    display: none;
+}
+#jiang {
+    position: fixed;
+    top: -10%;
+    height: 40%;
+}
+.light #jiang {
+    display: none;
+}
+#lanjan {
+    position: fixed;
+    top: 2%;
+    left: -0%;
+    height: 120%;
+
+}
+.dark #lanjan {
+    display: none;
+}
+
+
+.light #weiing {
+    display: none;
+}
+#wei {
+    position: fixed;
+    height: 30%;
+    bottom: -8%;
+    right: 20%;
+
+}
+.light #wei {
+    display: none;
+}
+#xiao {
+ position: fixed;
+ top: 2%;
+ left: 8%;
+ height: 110%;
+ transform: rotateY(180deg);
+}
+.light #xiao {
+    display: none;
+}
+#Gusu {
+    position: fixed;
+    top: -9%;
+    left: -7.5%;
+}
+
+.dark #Gusu {
+    display: none;
+}
+
+#Gusu2 {
+    position: fixed;
+    top: -9%;
+    right: -8%;
+    transform: rotateY(180deg);
+}
+.dark #Gusu2 {
+    display: none;
+}
+
+#Gusu3 {
+    position: fixed;
+    left: -8%;
+    bottom: -10%;
+    transform: rotateX(180deg);
+}
+.dark #Gusu3 {
+    display: none;
+}
+
+#Gusu4 {
+    position: fixed;
+    right: -8%;
+    transform: rotate(180deg);
+    bottom: -10%;
+}
+
+.dark #Gusu4 {
+    display: none;
+}
+
+
+
+#Yunmeng {
+    position: fixed;
+    top: -17.5%;
+    height: 85%;
+    left: -22.7%;
+    transform: rotateY(180deg); 
+}
+
+.light #Yunmeng {
+    display: none;
+}
+
+#Yunmeng2 {
+    position: fixed;
+    top: -17.5%;
+    right: -22.7%; 
+    height: 85%;
+}
+.light #Yunmeng2 {
+    display: none;
+}
+
+#Yunmeng3 {
+    position: fixed;
+    left: -22.7%;
+    bottom: -17.5%;
+    transform: rotate(180deg);
+    height: 85%;
+}
+.light #Yunmeng3 {
+    display: none;
+}
+
+#Yunmeng4 {
+    position: fixed;
+    right: -22.7%;
+    bottom: -17.5%;
+    height: 85%;
+    transform: rotateX(180deg);
+}
+.light #Yunmeng4 {
+    display: none;
+}
+#red {
+    position: fixed;
+    height: 110%;
+    width: 55%;
+    bottom: -60px;
+}
+.light #red {
+   display: none;
+}
+
+#blue {
+    position: fixed;
+    height: 110%;
+    width: 60%;
+    top: 0%;
+}
+.dark #blue {
+    display: none;
+}
+
+
+.todo-page{
+    position: relative;
+    width: 100%;
+    max-width: 540px;
+    /* background: #c9c9ca; */
+    background-color: var(--bg-body);
+    margin: 100px auto 20px;
+    padding: 40px 30px 70px;
+    border-radius: 10px;
+    right: -120%;
+    box-shadow: -10px -10px 30px 0px #aeaec0, 10px 10px 30px 0 #aeaec0 ;
+    border-radius: 25px;
+}
+.light .todo-page{
+    background-color: #A2BFDB;
+}
+
+.dark .todo-page {
+    color: rgb(92, 89, 89);
+    box-shadow: -10px -10px 30px 0px #1c1c1c, 10px 10px 30px 0 #1c1c1c ;
+    border-radius: 25px;
+}
+.todo-page h2{
+    color: #0b66b1;
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.dark .todo-page h2{
+    color: #555;
+}
+.row{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #edeef0;
+    border-radius: 30px;
+    padding-left: 20px;
+    margin-bottom: 25px;
+}
+
+input{
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 10px;
+}
+
+button {
+   border: none;
+   outline: none;
+   padding: 16px 50px;
+   background: #110c0c;
+   color: #fff;
+   font-size: 16px;
+   cursor: pointer;
+   border-radius: 40px;
+   right: 20%;
+}
+.light button {
+    background-color: #0b66b1;
+    
+}
+ul li{
+    list-style: none;
+    font-size: 17px;
+    padding: 12px 8px 12px 50px;
+    user-select: none;
+    cursor: pointer;
+    position: relative;
+}
+
+ul li ::before{
+    content: '';
+    position: absolute;
+    height: 28px;
+    width: 28px;
+    border-radius: 50%;
+    background-image: url(images/Lan.png);
+    background-size: cover;
+    background-position: center;
+    top: 12px;
+    left: 8px;
+    
+}
+
+ul li.checked{
+    color: #555;
+    text-decoration: line-through;
+}
+
+ul li.checked ::before{
+    background-image: ;
+}
+ul li span{
+    position: absolute;
+    right: 0;
+    top: 5px;
+    width: 40px;
+    height: 40px;
+    font-size: 22px;
+    color: #555;
+    line-height: 40px;
+    text-align: center;
+    border-radius: 50%;
+}
+ul li span :hover{
+    background: #edeef0;
+
+}
+
+
+
